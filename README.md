@@ -130,7 +130,7 @@ You can also enter API keys directly in the sidebar instead of setting env vars.
 ## 📁 File Structure
 
 ```
-news_agent/
+news-agent/
 ├── agent.py          ← main chain (5 step functions + run_agent)
 ├── app.py            ← Streamlit UI
 ├── requirements.txt  ← dependencies
@@ -157,33 +157,6 @@ The longer and more specific, the better the search results.
 - **JSON parse failure:** `parse_json()` strips markdown fences before parsing; malformed LLM output raises a clear error.
 - **Missing API keys:** The agent checks both keys before starting and raises `EnvironmentError` with instructions.
 - **Rate limiting:** A 0.5s sleep between Tavily queries avoids hitting rate limits.
-
----
-
-## 📝 Submitting to GitHub
-
-```bash
-# Inside the news_agent folder:
-git init
-git add .
-git commit -m "Multi-step LLM news briefing agent"
-
-# Create a repo on github.com, then:
-git remote add origin https://github.com/YOUR_USERNAME/news-agent.git
-git branch -M main
-git push -u origin main
-```
-
-**Important:** Never commit your API keys. They go in environment variables only.  
-Add a `.gitignore`:
-
-```
-.env
-venv/
-__pycache__/
-output_*.md
-output_*.json
-```
 
 ---
 
